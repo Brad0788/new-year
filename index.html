@@ -31,11 +31,11 @@
 
     html,
     body {
-      height: 100%;
+      min-height: 100%;
       background-color: var(--bg-navy);
       color: var(--text-offwhite);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -80,11 +80,11 @@
     .card-screen {
       position: relative;
       z-index: 1;
-      height: 100dvh;
+      min-height: 100dvh;
       max-width: 420px;
       margin: 0 auto;
       padding:
-        max(2rem, env(safe-area-inset-top) + 1.25rem) 1.75rem max(1.75rem, env(safe-area-inset-bottom) + 1.25rem);
+        max(2rem, env(safe-area-inset-top) + 1.25rem) 1.75rem max(2rem, env(safe-area-inset-bottom) + 1.5rem);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -139,6 +139,7 @@
     .ticket-stage {
       width: 100%;
       max-width: 348px;
+      flex-shrink: 0;
       margin: 1.5rem 0;
       /* Drop shadow follows the masked cinema-stub notches */
       filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.52));
