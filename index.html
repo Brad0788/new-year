@@ -291,7 +291,8 @@
 
     /* Footer Sign-Off */
     .signoff {
-      font-size: 0.875rem;
+      font-size: 1rem;
+      line-height: 1.5;
       font-weight: 300;
       letter-spacing: 0.04em;
       color: rgba(248, 246, 240, 0.56);
@@ -307,10 +308,17 @@
     <!-- Encabezado y nota personal -->
     <header class="top-group">
       <img class="year-image" src="2027.png" width="688" height="360" alt="2027" />
-      <h1 class="headline">Feliz Año Nuevo <span class="sparkle">✨</span></h1>
+      <h1 class="headline">Feliz Año Nuevo Waleska!</h1>
       <p class="note">
-        Te deseo un comienzo increíble para este 2027. He disfrutado mucho conocerte y me emociona compartir más
-        momentos contigo este año.
+        
+        
+        
+        
+        Te traigo esta pequeña paginita como un regalito de año nuevo. Espero la pases de lo mejor con tu fam y que tengas muchas bendiciones así como innumerables éxitos en este nuevo año. Solo deseo poder compartir mucho más con vos este año y los demás que se vienen! Tanto lo quiero así que ya me tomé la libertad de darte un cuponcito de tiempo conmigo este año jajajaja. Lo mejor de todo es que es reutilizable (entre más te pueda ver mejor para mí *guiño*)
+      
+      
+      
+      
       </p>
     </header>
 
@@ -331,9 +339,9 @@
             <path d="M18.8 13.5 L17.9 28" />
           </svg>
 
-          <h2 class="ticket-title">Noche de Cine</h2>
-          <p class="ticket-subtitle">Tú eliges la película, yo invito los snacks</p>
-          <div class="ticket-meta">Válido para dos &bull; Enero 2027</div>
+          <h2 class="ticket-title">Pase VIP al cine</h2>
+          <p class="ticket-subtitle">Exclusivo para compañera de palomitas</p>
+          <div class="ticket-meta">válido de por vida</div>
         </div>
 
         <!-- Capa raspable dorada -->
@@ -346,7 +354,7 @@
     </section>
 
     <!-- Firma -->
-    <footer class="signoff">Con mucho amor, Bradley</footer>
+    <footer class="signoff">Con mucho amor,<br />Bradley</footer>
   </main>
 
   <script>
@@ -465,7 +473,7 @@
       ctx.font = '500 13.5px "Inter", -apple-system, sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("Raspa aquí para ver nuestro plan 2027", w / 2, h / 2 + 14);
+      ctx.fillText("Raspa aquí para ver tu cupón", w / 2, h / 2 + 14);
     }
 
     function getPointerPos(e) {
@@ -509,7 +517,7 @@
         if (pixels[i] < 128) cleared++;
       }
 
-      if (cleared / totalSampled >= 0.42) {
+      if (cleared / totalSampled >= 0.62) {
         revealTicket();
       }
     }
