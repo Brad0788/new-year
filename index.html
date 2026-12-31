@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -9,8 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
 
   <style>
     :root {
@@ -63,10 +63,13 @@
     }
 
     @keyframes twinkle {
-      0%, 100% {
+
+      0%,
+      100% {
         opacity: var(--base-opacity, 0.3);
         transform: scale(1);
       }
+
       50% {
         opacity: calc(var(--base-opacity, 0.3) * 0.25);
         transform: scale(0.75);
@@ -81,9 +84,7 @@
       max-width: 420px;
       margin: 0 auto;
       padding:
-        max(2.75rem, env(safe-area-inset-top) + 1.75rem)
-        1.75rem
-        max(2.25rem, env(safe-area-inset-bottom) + 1.5rem);
+        max(2rem, env(safe-area-inset-top) + 1.25rem) 1.75rem max(1.75rem, env(safe-area-inset-bottom) + 1.25rem);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -99,20 +100,14 @@
       width: 100%;
     }
 
-    .year-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.32rem 0.9rem;
-      border: 1px solid rgba(230, 194, 122, 0.34);
-      border-radius: 999px;
-      background: rgba(230, 194, 122, 0.06);
-      color: var(--gold);
-      font-size: 0.6875rem;
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-indent: 0.24em;
-      margin-bottom: 1.15rem;
+    .year-image {
+      display: block;
+      width: clamp(148px, 44vw, 184px);
+      height: auto;
+      margin-bottom: 0.65rem;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 6px 20px rgba(230, 194, 122, 0.12));
     }
 
     .headline {
@@ -122,7 +117,7 @@
       letter-spacing: -0.01em;
       line-height: 1.15;
       color: var(--text-offwhite);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.1rem;
     }
 
     .headline .sparkle {
@@ -152,8 +147,7 @@
 
     .ticket-stage.is-revealed {
       filter:
-        drop-shadow(0 18px 36px rgba(0, 0, 0, 0.58))
-        drop-shadow(0 0 22px rgba(230, 194, 122, 0.14));
+        drop-shadow(0 18px 36px rgba(0, 0, 0, 0.58)) drop-shadow(0 0 22px rgba(230, 194, 122, 0.14));
     }
 
     .ticket {
@@ -268,13 +262,11 @@
       inset: 0;
       z-index: 4;
       pointer-events: none;
-      background: linear-gradient(
-        112deg,
-        transparent 30%,
-        rgba(255, 250, 232, 0.32) 48%,
-        rgba(255, 250, 232, 0.06) 56%,
-        transparent 70%
-      );
+      background: linear-gradient(112deg,
+          transparent 30%,
+          rgba(255, 250, 232, 0.32) 48%,
+          rgba(255, 250, 232, 0.06) 56%,
+          transparent 70%);
       transform: translateX(-120%);
       animation: sheenSweep 4.8s ease-in-out infinite;
       transition: opacity 0.4s ease;
@@ -286,9 +278,12 @@
     }
 
     @keyframes sheenSweep {
-      0%, 55% {
+
+      0%,
+      55% {
         transform: translateX(-120%);
       }
+
       100% {
         transform: translateX(130%);
       }
@@ -304,16 +299,18 @@
     }
   </style>
 </head>
+
 <body>
   <div class="sky" id="sky" aria-hidden="true"></div>
 
   <main class="card-screen">
     <!-- Encabezado y nota personal -->
     <header class="top-group">
-      <div class="year-badge">2027</div>
+      <img class="year-image" src="2027.png" width="688" height="360" alt="2027" />
       <h1 class="headline">Feliz Año Nuevo <span class="sparkle">✨</span></h1>
       <p class="note">
-        Te deseo un comienzo increíble para este 2027. He disfrutado mucho conocerte y me emociona compartir más momentos contigo este año.
+        Te deseo un comienzo increíble para este 2027. He disfrutado mucho conocerte y me emociona compartir más
+        momentos contigo este año.
       </p>
     </header>
 
@@ -322,20 +319,14 @@
       <div class="ticket" id="ticket">
         <!-- Vista revelada -->
         <div class="ticket-revealed">
-          <svg
-            class="cinema-icon"
-            viewBox="0 0 32 32"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
+          <svg class="cinema-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <!-- Minimalist Popcorn Bucket -->
-            <path d="M9.5 13.5 C8.5 11.2 10.2 8.8 12.6 9.3 C13.2 6.8 16.2 5.8 18.2 7.5 C19.8 6.8 22.2 8 21.8 10.2 C23.3 10.6 23.6 12.3 22.5 13.5" />
+            <path
+              d="M9.5 13.5 C8.5 11.2 10.2 8.8 12.6 9.3 C13.2 6.8 16.2 5.8 18.2 7.5 C19.8 6.8 22.2 8 21.8 10.2 C23.3 10.6 23.6 12.3 22.5 13.5" />
             <path d="M14.4 10.7 C15.1 9.8 16.8 9.8 17.4 10.7" />
-            <path d="M8.5 13.5 H23.5 L21.4 26.2 C21.2 27.2 20.4 28 19.4 28 H12.6 C11.6 28 10.8 27.2 10.6 26.2 L8.5 13.5 Z" />
+            <path
+              d="M8.5 13.5 H23.5 L21.4 26.2 C21.2 27.2 20.4 28 19.4 28 H12.6 C11.6 28 10.8 27.2 10.6 26.2 L8.5 13.5 Z" />
             <path d="M13.2 13.5 L14.1 28" />
             <path d="M18.8 13.5 L17.9 28" />
           </svg>
@@ -346,13 +337,8 @@
         </div>
 
         <!-- Capa raspable dorada -->
-        <div
-          class="foil-layer"
-          id="foilLayer"
-          role="button"
-          tabindex="0"
-          aria-label="Raspa aquí para ver nuestro plan 2027"
-        >
+        <div class="foil-layer" id="foilLayer" role="button" tabindex="0"
+          aria-label="Raspa aquí para ver nuestro plan 2027">
           <canvas id="scratchCanvas"></canvas>
           <div class="foil-sheen" aria-hidden="true"></div>
         </div>
@@ -360,7 +346,7 @@
     </section>
 
     <!-- Firma -->
-    <footer class="signoff">— [Tu Nombre]</footer>
+    <footer class="signoff">Con mucho amor, Bradley</footer>
   </main>
 
   <script>
@@ -369,10 +355,10 @@
       const sky = document.getElementById("sky");
       const stars = [
         { x: 12, y: 11, size: 2, op: 0.45, dur: 5.5, del: 0 },
-        { x: 26, y: 7,  size: 1.5, op: 0.3, dur: 6.2, del: 1.4 },
+        { x: 26, y: 7, size: 1.5, op: 0.3, dur: 6.2, del: 1.4 },
         { x: 84, y: 13, size: 2.2, op: 0.5, dur: 4.8, del: 0.6 },
         { x: 74, y: 22, size: 1.4, op: 0.28, dur: 7.0, del: 2.1 },
-        { x: 9,  y: 38, size: 1.5, op: 0.25, dur: 6.5, del: 0.9 },
+        { x: 9, y: 38, size: 1.5, op: 0.25, dur: 6.5, del: 0.9 },
         { x: 91, y: 41, size: 1.8, op: 0.35, dur: 5.2, del: 1.8 },
         { x: 15, y: 74, size: 1.6, op: 0.32, dur: 6.0, del: 2.4 },
         { x: 87, y: 78, size: 2.0, op: 0.42, dur: 5.4, del: 0.3 },
@@ -571,4 +557,5 @@
     document.fonts.ready.then(initFoil);
   </script>
 </body>
+
 </html>
