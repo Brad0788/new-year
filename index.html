@@ -9,17 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
     rel="stylesheet" />
 
   <style>
     :root {
-      --bg-navy: #0E131F;
-      --ticket-velvet: #181F30;
-      --text-offwhite: #F8F6F0;
-      --gold: #E6C27A;
-      --gold-soft: rgba(230, 194, 122, 0.35);
-      --gold-glow: rgba(230, 194, 122, 0.14);
+      --bg-navy: #11131B;
+      --ticket-velvet: #1B2030;
+      --text-offwhite: #F7F3EB;
+      --gold: #E4BE76;
+      --gold-soft: rgba(228, 190, 118, 0.35);
+      --gold-glow: rgba(228, 190, 118, 0.14);
     }
 
     * {
@@ -34,7 +34,7 @@
       min-height: 100%;
       background-color: var(--bg-navy);
       color: var(--text-offwhite);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -44,33 +44,33 @@
       position: relative;
     }
 
-    /* Ambient Starlight Backdrop */
+    /* Fondo nocturno cálido con textura sutil de papel */
     .sky {
       position: absolute;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 90% 42% at 50% 0%, rgba(230, 194, 122, 0.06) 0%, transparent 100%),
-        linear-gradient(180deg, #0E131F 0%, #111A2E 55%, #18233C 100%);
+        radial-gradient(ellipse 90% 42% at 50% 0%, rgba(228, 190, 118, 0.075) 0%, transparent 100%),
+        linear-gradient(180deg, #11131B 0%, #151A29 58%, #1A2134 100%);
       z-index: 0;
+    }
+
+    .sky::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .star {
       position: absolute;
       border-radius: 50%;
       background: #F6E6C2;
-      opacity: var(--base-opacity, 0.35);
-      animation: twinkle var(--duration, 5s) ease-in-out infinite;
+      opacity: var(--base-opacity, 0.3);
+      animation: twinkle var(--duration, 8s) ease-in-out infinite;
       animation-delay: var(--delay, 0s);
-    }
-
-    /* A few four-point stars, same shape as the ones around the 2027 */
-    .star.is-sparkle,
-    .spark {
-      border-radius: 0;
-      background: var(--gold);
-      clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
     }
 
     @keyframes twinkle {
@@ -78,12 +78,10 @@
       0%,
       100% {
         opacity: var(--base-opacity, 0.3);
-        transform: scale(1);
       }
 
       50% {
-        opacity: calc(var(--base-opacity, 0.3) * 0.25);
-        transform: scale(0.75);
+        opacity: calc(var(--base-opacity, 0.3) * 0.45);
       }
     }
 
@@ -99,7 +97,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      gap: clamp(1.35rem, 3.2vh, 2rem);
       text-align: center;
     }
 
@@ -158,15 +157,14 @@
       width: 100%;
       max-width: 348px;
       flex-shrink: 0;
-      margin: 1.5rem 0;
       /* Drop shadow follows the masked cinema-stub notches */
-      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.52));
+      filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.48));
       transition: filter 0.7s ease, transform 0.6s ease;
     }
 
     .ticket-stage.is-revealed {
       filter:
-        drop-shadow(0 0 0.75px rgba(230, 194, 122, 0.9)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.5));
+        drop-shadow(0 0 0.75px rgba(228, 190, 118, 0.5)) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.5));
     }
 
     .ticket {
@@ -269,44 +267,11 @@
       height: 100%;
     }
 
-    /* Subtle shimmering sheen sweeping over unscratched foil */
-    .foil-sheen {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      background: linear-gradient(112deg,
-          transparent 30%,
-          rgba(255, 250, 232, 0.32) 48%,
-          rgba(255, 250, 232, 0.06) 56%,
-          transparent 70%);
-      transform: translateX(-120%);
-      animation: sheenSweep 4.8s ease-in-out infinite;
-      transition: opacity 0.4s ease;
-    }
-
-    .ticket-stage.is-scratching .foil-sheen,
-    .ticket-stage.is-revealed .foil-sheen {
-      opacity: 0;
-    }
-
-    @keyframes sheenSweep {
-
-      0%,
-      55% {
-        transform: translateX(-120%);
-      }
-
-      100% {
-        transform: translateX(130%);
-      }
-    }
-
     /* Footer Sign-Off */
     .signoff {
       font-size: 0.9375rem;
       line-height: 1.4;
-      color: rgba(248, 246, 240, 0.72);
+      color: rgba(247, 243, 235, 0.74);
     }
 
     .signoff .signature {
@@ -318,38 +283,39 @@
       color: var(--gold);
     }
 
-    /* A handful of gold sparks, once, when the coupon is uncovered */
+    /* Motas doradas discretas al descubrir el cupón */
     .spark {
       position: absolute;
       left: 50%;
-      top: 45%;
+      top: 46%;
       width: var(--size);
       height: var(--size);
+      border-radius: 50%;
+      background: #F4DEAA;
       pointer-events: none;
       opacity: 0;
-      animation: sparkOut 1.3s cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
+      animation: sparkOut 1.15s cubic-bezier(0.2, 0.75, 0.35, 1) forwards;
     }
 
     @keyframes sparkOut {
       0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.3);
+        transform: translate(-50%, -50%) scale(0.4);
       }
 
       25% {
-        opacity: 1;
+        opacity: 0.85;
       }
 
       100% {
         opacity: 0;
-        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1);
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.7);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
 
-      .star,
-      .foil-sheen {
+      .star {
         animation: none;
       }
 
@@ -367,11 +333,11 @@
     <!-- Encabezado y nota personal -->
     <header class="top-group">
       <img class="year-image" src="2027.png" width="688" height="360" alt="2027" />
-      <h1 class="headline">Feliz Año Nuevo <span class="name">Waleska!</span></h1>
+      <h1 class="headline">¡Feliz Año Nuevo, <span class="name">Waleska!</span></h1>
       <div class="note">
-        <p>Te traigo esta pequeña paginita como un regalito de año nuevo. Espero la pases de lo mejor con tu fam y que tengas muchas bendiciones así como innumerables éxitos en este nuevo año.</p>
-        <p>Solo deseo poder compartir mucho más con vos este año y los demás que se vienen!</p>
-        <p>Tanto lo quiero así que ya me tomé la libertad de darte un cuponcito de tiempo conmigo este año jajajaja. Lo mejor de todo es que es reutilizable (entre más te pueda ver mejor para mí *guiño*)</p>
+        <p>Te traigo esta pequeña paginita como un regalito de año nuevo. Espero la pases de lo mejor con tu fam y que tengas muchas bendiciones y éxitos en este nuevo año.</p>
+        <p>¡Solo deseo poder compartir mucho más con vos este año y los demás que se vienen!</p>
+        <p>Tanto lo quiero así que ya me tomé la libertad de darte un cuponcito de tiempo conmigo, jajajaja. Lo mejor de todo es que es reutilizable (entre más te pueda ver, mejor para mí *guiño*).</p>
       </div>
     </header>
 
@@ -394,16 +360,15 @@
             </svg>
 
             <h2 class="ticket-title">Pase VIP al cine</h2>
-            <p class="ticket-subtitle">Exclusivo para compañera de palomitas</p>
+            <p class="ticket-subtitle">Exclusivo para mi compañera de palomitas</p>
           </div>
           <div class="ticket-meta">Válido de por vida</div>
         </div>
 
         <!-- Capa raspable dorada -->
         <div class="foil-layer" id="foilLayer" role="button" tabindex="0"
-          aria-label="Raspa aquí para ver nuestro plan 2027">
+          aria-label="Raspá aquí para ver tu cupón">
           <canvas id="scratchCanvas"></canvas>
-          <div class="foil-sheen" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -413,32 +378,23 @@
   </main>
 
   <script>
-    // 1. Subtle Warm Starlight Accents
+    // 1. Destellos discretos de fondo
     (function renderStarlight() {
       const sky = document.getElementById("sky");
-      // sp: four-point sparkle instead of a dot
       const stars = [
-        { x: 12, y: 11, size: 2.5, op: 0.6, dur: 5.5, del: 0 },
-        { x: 25, y: 4, size: 2, op: 0.45, dur: 6.2, del: 1.4 },
-        { x: 88, y: 9, size: 11, op: 0.75, dur: 4.8, del: 0.6, sp: true },
-        { x: 90, y: 17, size: 2, op: 0.45, dur: 7.0, del: 2.1 },
-        { x: 6, y: 21, size: 9, op: 0.6, dur: 6.4, del: 1.1, sp: true },
-        { x: 95, y: 27, size: 2, op: 0.5, dur: 5.8, del: 0.4 },
-        { x: 4, y: 38, size: 2, op: 0.45, dur: 6.5, del: 0.9 },
-        { x: 96, y: 45, size: 2.5, op: 0.5, dur: 5.2, del: 1.8 },
-        { x: 5, y: 56, size: 2.5, op: 0.5, dur: 6.1, del: 2.6 },
-        { x: 95, y: 62, size: 8, op: 0.5, dur: 6.9, del: 1.6, sp: true },
-        { x: 4, y: 73, size: 2, op: 0.45, dur: 6.0, del: 2.4 },
-        { x: 97, y: 79, size: 2, op: 0.5, dur: 5.4, del: 0.3 },
-        { x: 11, y: 91, size: 10, op: 0.6, dur: 5.9, del: 2.8, sp: true },
-        { x: 83, y: 94, size: 2.5, op: 0.5, dur: 6.8, del: 1.2 },
-        { x: 70, y: 5, size: 1.8, op: 0.4, dur: 6.6, del: 3.0 },
-        { x: 24, y: 97, size: 1.8, op: 0.4, dur: 5.6, del: 0.8 }
+        { x: 12, y: 11, size: 2, op: 0.38, dur: 8.5, del: 0 },
+        { x: 86, y: 12, size: 2.2, op: 0.42, dur: 9.2, del: 1.4 },
+        { x: 74, y: 24, size: 1.5, op: 0.24, dur: 10.4, del: 2.6 },
+        { x: 8, y: 36, size: 1.6, op: 0.24, dur: 9.8, del: 0.9 },
+        { x: 93, y: 46, size: 1.8, op: 0.28, dur: 8.8, del: 1.8 },
+        { x: 10, y: 74, size: 1.6, op: 0.26, dur: 9.5, del: 2.4 },
+        { x: 88, y: 82, size: 2, op: 0.34, dur: 8.6, del: 0.5 },
+        { x: 24, y: 94, size: 1.5, op: 0.22, dur: 10.0, del: 1.9 }
       ];
 
       stars.forEach((s) => {
         const el = document.createElement("span");
-        el.className = s.sp ? "star is-sparkle" : "star";
+        el.className = "star";
         el.style.left = s.x + "%";
         el.style.top = s.y + "%";
         el.style.width = s.size + "px";
@@ -450,7 +406,7 @@
       });
     })();
 
-    // 2. Interactive Champagne-Gold Scratch Foil
+    // 2. Capa raspable con textura metálica cepillada
     const ticketStage = document.getElementById("ticketStage");
     const foilLayer = document.getElementById("foilLayer");
     const canvas = document.getElementById("scratchCanvas");
@@ -460,6 +416,7 @@
 
     let isDrawing = false;
     let isRevealed = false;
+    let hasScratched = false;
     let lastPoint = null;
     let lastCheckTime = 0;
 
@@ -470,21 +427,8 @@
       ticketStage.classList.add("is-revealed");
     }
 
-    function drawSparkle(c, cx, cy, r) {
-      c.save();
-      c.beginPath();
-      c.moveTo(cx, cy - r);
-      c.quadraticCurveTo(cx, cy, cx + r, cy);
-      c.quadraticCurveTo(cx, cy, cx, cy + r);
-      c.quadraticCurveTo(cx, cy, cx - r, cy);
-      c.quadraticCurveTo(cx, cy, cx, cy - r);
-      c.closePath();
-      c.fill();
-      c.restore();
-    }
-
     function initFoil() {
-      if (isRevealed) return;
+      if (isRevealed || hasScratched) return;
       const rect = foilLayer.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = rect.width;
@@ -493,37 +437,49 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
 
-      // Rich metallic champagne-gold gradient base
+      // Base dorada cálida tipo papel metálico
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0.0, "#CFA354");
-      grad.addColorStop(0.26, "#EED49B");
-      grad.addColorStop(0.52, "#E6C27A");
-      grad.addColorStop(0.78, "#C89B4C");
-      grad.addColorStop(1.0, "#EBD094");
+      grad.addColorStop(0.0, "#C99D50");
+      grad.addColorStop(0.28, "#EACF93");
+      grad.addColorStop(0.54, "#E1BC72");
+      grad.addColorStop(0.8, "#C4974A");
+      grad.addColorStop(1.0, "#E7C98A");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Soft warm radial highlight at center
+      // Luz cálida suave en el centro
       const sheen = ctx.createRadialGradient(w * 0.45, h * 0.35, 10, w * 0.5, h * 0.5, w * 0.65);
-      sheen.addColorStop(0, "rgba(255, 249, 232, 0.28)");
-      sheen.addColorStop(1, "rgba(110, 78, 24, 0.1)");
+      sheen.addColorStop(0, "rgba(255, 249, 232, 0.24)");
+      sheen.addColorStop(1, "rgba(104, 72, 22, 0.11)");
       ctx.fillStyle = sheen;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle tactile foil grain texture
-      for (let i = 0; i < 1600; i++) {
+      // Textura fina cepillada (como raspadito físico)
+      for (let i = 0; i < 420; i++) {
+        const gy = Math.random() * h;
+        const gx = Math.random() * w;
+        const len = 12 + Math.random() * 44;
+        const alpha = 0.02 + Math.random() * 0.048;
+        ctx.fillStyle = i % 2 === 0
+          ? `rgba(255, 250, 236, ${alpha})`
+          : `rgba(74, 52, 16, ${alpha})`;
+        ctx.fillRect(gx, gy, len, 1);
+      }
+
+      for (let i = 0; i < 1200; i++) {
         const gx = Math.random() * w;
         const gy = Math.random() * h;
-        const alpha = Math.random() * 0.085;
+        const alpha = Math.random() * 0.075;
         ctx.fillStyle = i % 2 === 0
           ? `rgba(255, 252, 240, ${alpha})`
           : `rgba(82, 58, 18, ${alpha})`;
-        ctx.fillRect(gx, gy, 1.3, 1.3);
+        ctx.fillRect(gx, gy, 1.2, 1.2);
       }
 
       // Delicate inset hairline border stamped on the main part of the foil
-      ctx.strokeStyle = "rgba(42, 30, 12, 0.16)";
+      ctx.strokeStyle = "rgba(42, 30, 12, 0.18)";
       ctx.lineWidth = 1;
       ctx.strokeRect(14.5, 12.5, w - 29, h * TEAR - 25);
 
@@ -538,17 +494,27 @@
       ctx.stroke();
       ctx.restore();
 
-      // Embossed sparkle icon
-      ctx.fillStyle = "rgba(32, 23, 10, 0.78)";
-      drawSparkle(ctx, w / 2, h * TEAR / 2 - 20, 12);
-      drawSparkle(ctx, w / 2 + 15, h * TEAR / 2 - 30, 4.5);
+      // Ornamento sobrio de boleto (en vez de chispas genéricas)
+      ctx.strokeStyle = "rgba(38, 27, 11, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 28, h * TEAR / 2 - 14);
+      ctx.lineTo(w / 2 - 7, h * TEAR / 2 - 14);
+      ctx.moveTo(w / 2 + 7, h * TEAR / 2 - 14);
+      ctx.lineTo(w / 2 + 28, h * TEAR / 2 - 14);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(38, 27, 11, 0.55)";
+      ctx.beginPath();
+      ctx.arc(w / 2, h * TEAR / 2 - 14, 2, 0, Math.PI * 2);
+      ctx.fill();
 
       // Centered prompt text
-      ctx.fillStyle = "rgba(28, 20, 10, 0.84)";
-      ctx.font = '500 15px "Inter", -apple-system, sans-serif';
+      ctx.fillStyle = "rgba(28, 20, 10, 0.85)";
+      ctx.font = '500 14.5px "DM Sans", -apple-system, sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("Raspa aquí para ver tu cupón", w / 2, h * TEAR / 2 + 18);
+      ctx.fillText("Raspá aquí para ver tu cupón", w / 2, h * TEAR / 2 + 10);
     }
 
     function getPointerPos(e) {
@@ -563,8 +529,9 @@
       ctx.globalCompositeOperation = "destination-out";
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.lineWidth = 38;
-      ctx.strokeStyle = "#000"; // fully opaque, so one pass removes the foil
+      ctx.lineWidth = 34;
+      ctx.strokeStyle = "#000";
+      ctx.fillStyle = "#000";
 
       ctx.beginPath();
       if (lastPoint) {
@@ -575,6 +542,17 @@
         ctx.lineTo(point.x + 0.1, point.y + 0.1);
       }
       ctx.stroke();
+
+      // Bordes ligeramente irregulares para un raspado más natural
+      for (let i = 0; i < 3; i++) {
+        const ox = (Math.random() - 0.5) * 24;
+        const oy = (Math.random() - 0.5) * 24;
+        const r = 4 + Math.random() * 6;
+        ctx.beginPath();
+        ctx.arc(point.x + ox, point.y + oy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       lastPoint = point;
     }
 
@@ -606,16 +584,16 @@
     }
 
     function releaseSparks() {
-      const count = 12;
+      const count = 9;
       for (let i = 0; i < count; i++) {
-        const angle = (i / count) * Math.PI * 2 + Math.random() * 0.35;
-        const reach = 0.85 + Math.random() * 0.3;
+        const angle = Math.random() * Math.PI * 2;
+        const reach = 0.55 + Math.random() * 0.55;
         const el = document.createElement("span");
         el.className = "spark";
         el.setAttribute("aria-hidden", "true");
-        el.style.setProperty("--size", 9 + Math.random() * 8 + "px");
-        el.style.setProperty("--dx", Math.cos(angle) * 165 * reach + "px");
-        el.style.setProperty("--dy", Math.sin(angle) * 125 * reach + "px");
+        el.style.setProperty("--size", 3 + Math.random() * 3.5 + "px");
+        el.style.setProperty("--dx", Math.cos(angle) * 145 * reach + "px");
+        el.style.setProperty("--dy", Math.sin(angle) * 105 * reach - 12 + "px");
         el.addEventListener("animationend", () => el.remove());
         ticketStage.appendChild(el);
       }
@@ -624,6 +602,7 @@
     foilLayer.addEventListener("pointerdown", (e) => {
       if (isRevealed) return;
       isDrawing = true;
+      hasScratched = true;
       ticketStage.classList.add("is-scratching");
       foilLayer.setPointerCapture(e.pointerId);
       lastPoint = null;
@@ -654,6 +633,7 @@
       }
     });
 
+    window.addEventListener("resize", initFoil);
     // Wait for Google Fonts before painting prompt typography onto the foil canvas
     document.fonts.ready.then(initFoil);
   </script>
