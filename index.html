@@ -529,9 +529,8 @@
       ctx.globalCompositeOperation = "destination-out";
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.lineWidth = 34;
-      ctx.strokeStyle = "#000";
-      ctx.fillStyle = "#000";
+      ctx.lineWidth = 38;
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.16)";
 
       ctx.beginPath();
       if (lastPoint) {
@@ -542,17 +541,6 @@
         ctx.lineTo(point.x + 0.1, point.y + 0.1);
       }
       ctx.stroke();
-
-      // Bordes ligeramente irregulares para un raspado más natural
-      for (let i = 0; i < 3; i++) {
-        const ox = (Math.random() - 0.5) * 24;
-        const oy = (Math.random() - 0.5) * 24;
-        const r = 4 + Math.random() * 6;
-        ctx.beginPath();
-        ctx.arc(point.x + ox, point.y + oy, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
       lastPoint = point;
     }
 
